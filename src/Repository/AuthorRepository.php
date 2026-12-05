@@ -16,6 +16,25 @@ class AuthorRepository extends ServiceEntityRepository
         parent::__construct($registry, Author::class);
     }
 
+    public function findByDateOfBirth(array $dates): array
+    {
+        $qb = $this->createQueryBuilder('a');
+
+        if (isset($dates['start'])) {
+            $qb->andWhere('a.dateOfBirth >= :start')
+                ->setParameter('start', $dates['start']);
+        }
+
+        if (isset($dates['end'])) {
+            $qb->andWhere('a.dateOfBirth <= :end')
+                ->setParameter('end', $dates['end']);
+        }
+
+        return $qb->orderBy('a.dateOfBirth', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Author[] Returns an array of Author objects
 //     */

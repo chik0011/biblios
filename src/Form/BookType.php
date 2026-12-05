@@ -71,8 +71,7 @@ class BookType extends AbstractType
                 'multiple' => true,
                 'label' => 'Auteur',
                 'by_reference' => false,
-            ])
-        ;
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
